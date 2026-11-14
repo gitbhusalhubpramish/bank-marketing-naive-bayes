@@ -4,7 +4,7 @@ In this project I have applied Gussian Naive-Bayes from scratch in [Bank-marketi
 
 <img src="visual.jpg" />
 
-This is one of the probability distribution image of the algorithm. It is hard to visulize. Main thing here is the accuracy and tables rather than graph.
+This is one of the probability distribution image of the algorithm. It is hard to visulize. Main thing here is the accuracy and tables rather than graph. You can see the preview through this [https://bank-marketing.prit.hackclub.app/](https://bank-marketing.prit.hackclub.app/)
 
 ## Small intro to Naive-Bayes
 
