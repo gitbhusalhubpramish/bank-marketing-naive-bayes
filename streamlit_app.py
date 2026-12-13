@@ -6,6 +6,8 @@ from sklearn.metrics import accuracy_score
 import numpy as np
 import matplotlib.pyplot as plt
 
+st.set_page_config(page_title="Bank Marketing Naive-Bayes")
+
 path = kagglehub.dataset_download("janiobachmann/bank-marketing-dataset", path="bank.csv")
 
 df = pd.read_csv(path)
