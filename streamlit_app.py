@@ -65,7 +65,7 @@ with st.form(key="bank-marketing"):
 	poutcome = st.selectbox("poutcome", ['failure', 'other', 'success', 'unknown'])
 	submitted = st.form_submit_button("predict")
 if submitted:
-	data = pd.DataFrame({"age": age, "job": job, "marital": marital, "default": default, "balance": balance, "housing":housing, "loan":loan, "contact":contact, "day": day, "month":month, "duration":duration, "campaing":campaing, "pdays": pdays, "previous": previous, "poutcome": poutcome}, index=[0])
+	data = pd.DataFrame({"age": age, "job": job, "marital": marital, "default": default, "balance": balance, "housing":housing, "loan":loan, "contact":contact, "day": day, "month":month, "duration":duration, "campaign":campaing, "pdays": pdays, "previous": previous, "poutcome": poutcome}, index=[0])
 	pyx = data.apply(lambda row: np.log(py)+sum(np.log(pxy[col][row[col]] if col not in num else ((1/np.sqrt(2*np.pi*pxy[col]["var"]))*np.exp(-((row[col]-pxy[col]["mu"])**2)/(2*pxy[col]["var"])))) for col in row.index), axis=1)
 	pnx = data.apply(lambda row: np.log(pn) + sum(np.log(pxn[col][row[col]] if col not in num else ((1/np.sqrt(2*np.pi*pxn[col]["var"]))*np.exp(-((row[col]-pxn[col]["mu"])**2)/(2*pxn[col]["var"])))) for col in row.index), axis=1)
 	pred = pyx>pnx
