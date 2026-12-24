@@ -44,3 +44,27 @@ yhat = pd.Series(np.where(pred, "yes", "no"))
 
 st.write('''## Accuracy''')
 st.write(accuracy_score(yhat,ytest))
+
+st.write('''# Test Your-self''')
+with st.form(key="bank-marketing"):
+	age = st.number_input("Enter age")
+	job = st.selectbox("job", ['admin.', 'blue-collar', 'entrepreneur', 'housemaid', 'management','retired', 'self-employed', 'services', 'student', 'technician','unemployed', 'unknown'])
+	marital = st.selectbox("martial", ['divorced', 'married', 'single'])
+	education = st.selectbox("education", ['primary', 'secondary', 'tertiary', 'unknown'])
+	default = st.selectbox("defalut", ["yes", "no"])
+	balance = st.number_input("Enter balance")
+	housing = st.selectbox("housing", ["yes", "no"])
+	loan = st.selectbox("loan", ["yes", "no"])
+	contact = st.selectbox("contact", ['cellular', 'telephone', 'unknown'])
+	day = int(st.selectbox("day", range(1,32)))
+	month = st.selectbox("month", ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])
+	duration = st.number_input("duration")
+	campaing = st.number_input("campaing")
+	pdays = st.number_input("pdays")
+	previous = st.number_input("previous")
+	poutcome = st.selectbox("poutcome", ['failure', 'other', 'success', 'unknown'])
+	submitted = st.form_submit_button("predict")
+if submitted:
+	data = pd.DataFrame({"age": age, "job": job, "marital": marital, "default": default, "balance": balance, "housing":housing, "loan":loan, "contact":contact, "day": day, "month":month, "duration":duration, "campaing":campaing, "pdays": pdays, "previous": previous, "poutcome": poutcome})
+
+
